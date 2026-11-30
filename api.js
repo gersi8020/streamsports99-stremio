@@ -1,9 +1,9 @@
 // ─── cdn-live.tv API Client with cache, retry, and rate limiting ─
-const fetch = require('node-fetch');
+const fetch = (...args) => globalThis.fetch(...args);
 const NodeCache = require('node-cache');
 const config = require('./config');
 
-const cache = new NodeCache({ checkperiod: 60 });
+const cache = new NodeCache({ checkperiod: 0 });
 
 // ─── Helper: build query params ─────────────────────────────────
 function apiParams() {
